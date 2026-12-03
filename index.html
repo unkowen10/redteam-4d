@@ -10,7 +10,7 @@
   --ink:#e8edf3; --dim:#8b96a5; --card:#0b1119cc;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:auto}
+html{scroll-behavior:auto;overflow-x:hidden;overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:hidden;line-height:1.8}
 .en{font-family:"Consolas","SF Mono",monospace;direction:ltr;unicode-bidi:isolate}
 #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -537,8 +537,8 @@ document.querySelectorAll('.bar i').forEach(bar => {
 }
 
 /* ===== red vs blue cinematic ===== */
-gsap.from('#redblue .vs-col.red',{scrollTrigger:{trigger:'#redblue',start:'top 65%'},x:120,opacity:0,duration:1,ease:'power3.out'});
-gsap.from('#redblue .vs-col.blue',{scrollTrigger:{trigger:'#redblue',start:'top 65%'},x:-120,opacity:0,duration:1,ease:'power3.out'});
+gsap.from('#redblue .vs-col.red',{scrollTrigger:{trigger:'#redblue',start:'top 65%'},x:120,opacity:0,duration:1,ease:'power3.out',immediateRender:false});
+gsap.from('#redblue .vs-col.blue',{scrollTrigger:{trigger:'#redblue',start:'top 65%'},x:-120,opacity:0,duration:1,ease:'power3.out',immediateRender:false});
 
 /* ===== outro ===== */
 gsap.from('#outro h1',{scrollTrigger:{trigger:'#outro',start:'top 70%'},scale:.8,opacity:0,duration:1.2,ease:'power3.out'});
